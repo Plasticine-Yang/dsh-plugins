@@ -1,5 +1,7 @@
 # 会话管理
 
+[dsh-plugins](https://github.com/Plasticine-Yang/dsh-plugins) monorepo 的一部分。
+
 一个 DSH Web GUI 插件：为这台 Host 上的所有会话提供统一管理页，包括自带侧边栏只能归档、不能删除的会话。
 
 DSH 0.3 没有“删除会话”这个能力：归档只是把 id 放进一个隐藏列表，日志永远留在磁盘上；日志被删掉之后，投影缓存又可能留下孤立的记录。这个插件把这两件事都补上了。

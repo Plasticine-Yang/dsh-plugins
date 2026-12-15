@@ -1,5 +1,7 @@
 # Session manager
 
+Part of the [dsh-plugins](https://github.com/Plasticine-Yang/dsh-plugins) monorepo.
+
 A DSH Web GUI plugin that adds one management page for every session on this Host, including sessions the built-in sidebar only lets you archive.
 
 The built-in sidebar can archive and unarchive, but DSH 0.3 has no delete operation: an archived session stays on disk forever, and a deleted session log can leave a projection-cache record behind. This plugin owns both gaps.
