@@ -27,20 +27,19 @@ dsh-plugins/
 └── .github/workflows/check.yml
 ```
 
-`packages/` 下的每个目录都是独立的 DSH bundle。没有构建步骤：Host 是 ESM 模块，Client 是预构建的 `window.__ModuleLoader__` 模块，DSH 直接链接包目录。
+`packages/` 下的每个目录都是独立的 DSH bundle。没有构建步骤：Host 是 ESM 模块，Client 是预构建的 `window.__ModuleLoader__` 模块。
 
 ## 安装
 
-在 DSH Web GUI 打开 **插件 → 添加插件**，选择包目录，例如 `packages/session-manager`。
-
-或在 shell 中用 Plugin Manager 工具传入绝对路径：
+在 DSH Web GUI 打开 **插件 → 添加插件**，粘贴对应包的 GitHub URL：
 
 ```text
-plugin_manager install_bundle
-target: /absolute/path/to/dsh-plugins/packages/session-manager
+https://github.com/Plasticine-Yang/dsh-plugins#path:/packages/session-manager
 ```
 
-安装后 profile 链接的是当前 checkout；修改代码后在插件行切换启用或刷新 DSH 页面即可。只有 Host 半改动或 Client bundle 没有热更新时才需要重启。
+`#path:` 片段用来选择 monorepo 里的包；装别的插件时把最后一段换成 `packages/` 下的目录名。
+
+Git URL 安装会在安装时解析默认分支 HEAD，并固定到那个快照；它之后不会自动跟随 `main`。要获取后续提交，执行插件的更新/重装；用 tag URL 则固定到发布版本，而不是移动的分支。
 
 ## 新增插件
 
@@ -48,7 +47,7 @@ target: /absolute/path/to/dsh-plugins/packages/session-manager
 2. 写 `cordis.patch.yml` 插入 Host 行。
 3. 实现 `index.js`（Host）与 `client.js`（Client），Client 模块 id 与包名保持一致。
 4. 导出 `locale/*.json` 的 `meta.title` / `meta.description`，并提供 `icon.svg`。
-5. 安装目录后在 **插件** 页确认行，再在新会话里验证能力。
+5. 安装 `https://github.com/Plasticine-Yang/dsh-plugins#path:/packages/<plugin-name>`，在 **插件** 页确认行，再在新会话里验证能力。
 
 结构、Host 路由、Client slot、locale 和插件详情都可以参考 `packages/session-manager`。
 

@@ -37,6 +37,12 @@ After installation, open **Sessions** in the sidebar (the ledger glyph, below Pl
 
 ## Development
 
-The bundle is one Host ESM module (`index.js`), one browser module (`client.js`), one patch row (`cordis.patch.yml`), and locale/icon resources. Install the directory with **Plugins → Add plugin** or `plugin_manager install_bundle`; the profile links the checkout, so later edits reload when the plugin row is toggled or the app restarts.
+The bundle is one Host ESM module (`index.js`), one browser module (`client.js`), one patch row (`cordis.patch.yml`), and locale/icon resources. Install it with the monorepo URL:
+
+```text
+https://github.com/Plasticine-Yang/dsh-plugins#path:/packages/session-manager
+```
+
+A Git URL install is a pinned snapshot of the default branch HEAD. To ship a change, commit and push, then update/reinstall the plugin; a tag URL pins a release.
 
 The visual contract is in [DESIGN.md](DESIGN.md): the Kids Crayon paper-card skin, rebalanced to `operate` at variance 4 / motion 3 / density 6. The panel carries its own `--dsm-*` preset tokens (pale-blue desk, white card, wax-yellow accent, Fredoka + IBM Plex Mono) and switches to the Kids Crayon dark palette under `[data-ds-dark-theme]`; the rest of the DSH chrome keeps its own theme.

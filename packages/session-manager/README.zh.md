@@ -37,6 +37,12 @@ DSH 0.3 没有“删除会话”这个能力：归档只是把 id 放进一个�
 
 ## 开发
 
-bundle 包含一个 Host ESM 模块（`index.js`）、一个浏览器模块（`client.js`）、一行 patch（`cordis.patch.yml`），以及 locale/图标资源。用 **插件 → 添加插件** 或 `plugin_manager install_bundle` 安装目录；profile 链接的是 checkout，后续修改在切换插件行或重启应用后重载。
+bundle 包含一个 Host ESM 模块（`index.js`）、一个浏览器模块（`client.js`）、一行 patch（`cordis.patch.yml`），以及 locale/图标资源。安装时使用 monorepo URL：
+
+```text
+https://github.com/Plasticine-Yang/dsh-plugins#path:/packages/session-manager
+```
+
+Git URL 安装是一个固定到默认分支 HEAD 的快照。要发布改动，commit + push 后更新/重装插件；用 tag URL 则固定到发布版本。
 
 视觉契约见 [DESIGN.md](DESIGN.md)：Kids Crayon 纸卡皮肤，重新平衡为 `operate / 4-3-6`。面板用自己的 `--dsm-*` 预设 token（浅蓝桌面、白纸卡、蜡笔黄、Fredoka + IBM Plex Mono），并在 `[data-ds-dark-theme]` 下切换到 Kids Crayon 暗色；其余 DSH chrome 仍由宿主主题控制。

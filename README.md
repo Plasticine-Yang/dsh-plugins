@@ -27,20 +27,19 @@ dsh-plugins/
 └── .github/workflows/check.yml
 ```
 
-Each directory under `packages/` is a self-contained DSH bundle. There is no build step: the Host half is an ESM module, the Client half is a pre-built `window.__ModuleLoader__` module, and DSH links the package directory directly.
+Each directory under `packages/` is a self-contained DSH bundle. There is no build step: the Host half is an ESM module and the Client half is a pre-built `window.__ModuleLoader__` module.
 
 ## Install a plugin
 
-From the DSH Web GUI, open **Plugins → Add plugin** and select the package directory, for example `packages/session-manager`.
-
-Or install it from a shell with the Plugin Manager tool and the absolute package path:
+Open **Plugins → Add plugin** in the DSH Web GUI and paste the GitHub URL for the package:
 
 ```text
-plugin_manager install_bundle
-target: /absolute/path/to/dsh-plugins/packages/session-manager
+https://github.com/Plasticine-Yang/dsh-plugins#path:/packages/session-manager
 ```
 
-The installed row is linked to this checkout, so edits are picked up after toggling the plugin row or reloading the DSH page. A full restart is only needed when the Host half changes or the Client bundle does not hot-reload.
+The `#path:` fragment selects a package inside the monorepo. For another package, replace the final segment with its directory under `packages/`.
+
+A Git URL install resolves the default branch HEAD when it is installed and pins that snapshot. It does not track `main` afterwards: to pick up later commits, run the plugin update/reinstall action; a tag URL pins a release instead of a moving branch.
 
 ## Add a plugin
 
@@ -48,7 +47,7 @@ The installed row is linked to this checkout, so edits are picked up after toggl
 2. Add a `cordis.patch.yml` that inserts the Host row.
 3. Implement `index.js` (Host) and `client.js` (Client). Keep the Client module id equal to the package name.
 4. Export `locale/*.json` with `meta.title` / `meta.description`, and an `icon.svg`.
-5. Install the package directory and verify the row in **Plugins**, then exercise the capability in a new session.
+5. Install `https://github.com/Plasticine-Yang/dsh-plugins#path:/packages/<plugin-name>` and verify the row in **Plugins**, then exercise the capability in a new session.
 
 Use `packages/session-manager` as the reference for structure, Host route, Client slot registration, locale, and plugin details.
 
