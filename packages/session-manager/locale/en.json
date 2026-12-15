@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session manager",
+    "description": "Browse every session on this Host, inspect its log and cache footprint, archive or unarchive it, rename it, and permanently delete it. A separate cleanup action removes projection caches whose session log is already gone. Archived sessions can be deleted here, which the built-in sidebar cannot do."
+  }
+}

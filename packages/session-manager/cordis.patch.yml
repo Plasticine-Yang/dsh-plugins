@@ -1,0 +1,7 @@
+# The dsh-session-manager bundle patch: one Host row that registers the page's
+# private HTTP API, and one Client bundle that contributes the "Sessions"
+# sidebar entry plus its main panel.
+- insert:
+    - id: session-manager
+      name: '@plasticine-yang/dsh-session-manager'
+      config: {}
